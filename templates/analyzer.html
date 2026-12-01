@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block content %}
+<p class="eyebrow">NATURAL LANGUAGE PROCESSING</p><h1>Text Analyzer</h1><p class="muted">Enter a sentence, review, post or customer feedback.</p>
+<div class="card analyzerbox"><form method="post"><label for="text">Your text</label><textarea id="text" name="text" placeholder="For example: I really love the service, the team was helpful and the delivery was fast..." required>{{result.text if result else ''}}</textarea><div class="row"><span class="muted">Analyzes text with a TF-IDF + Logistic Regression model</span><button class="button" type="submit">Analyze sentiment ✦</button></div></form></div>
+{% if result %}
+<div class="card resultcard"><div class="resulthead"><div><p class="eyebrow">PREDICTION</p><h2 class="{{result.sentiment|lower|replace(' ', '-') }}">
+    {% if result.sentiment == "Very Positive" %}
+        🤩 Very Positive
+
+    {% elif result.sentiment == "Positive" %}
+        😊 Positive
+
+    {% elif result.sentiment == "Neutral" %}
+        😐 Neutral
+
+    {% elif result.sentiment == "Negative" %}
+        😞 Negative
+
+    {% elif result.sentiment == "Very Negative" %}
+        😡 Very Negative
+    {% endif %}
+</h2></div><div class="confidence"><div class="muted">Confidence</div><strong>{{'%.1f'|format(result.confidence*100)}}%</strong></div></div>
+<p class="resulttext">{{result.text}}</p><div class="probabilities">{% for name,value in result.probs.items() %}<div class="probrow"><div><span>{{name}}</span><b>{{'%.1f'|format(value*100)}}%</b></div><div class="track"><div class="fill {{name|lower}}" style="width:{{value*100}}%"></div></div></div>{% endfor %}</div></div>
+{% endif %}
+{% endblock %}

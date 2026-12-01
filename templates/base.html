@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentiment AI</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><span class="brandicon">✦</span><div>Sentiment<span>AI</span></div></div>
+<div class="navlabel">WORKSPACE</div>
+<a href="/" class="navitem">◈ Dashboard</a>
+<a href="/analyzer" class="navitem">⌕ Text Analyzer</a>
+<a href="/dataset" class="navitem">▤ Dataset Analysis</a>
+<a href="/analytics" class="navitem">▥ Analytics</a>
+<a href="/history" class="navitem">◷ History</a>
+<div class="sidebarbottom"><div class="mini">AI-powered NLP<br><small>Sentiment insights</small></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="breadcrumb">Workspace / </span><b>{{ request.path.strip('/') or 'Dashboard' }}</b></div><span class="badge">● System ready</span></header>
+<div class="content">
+{% with messages=get_flashed_messages() %}{% if messages %}<div class="flash">{% for m in messages %}<div>{{m}}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</div>
+<footer>Sentiment AI <span>•</span> Machine Learning & Natural Language Processing</footer>
+</main>
+</div>
+</body>
+</html>

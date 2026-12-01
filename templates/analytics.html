@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<p class="eyebrow">INSIGHTS</p><h1>Analytics</h1><p class="muted">Summary of the predictions saved from the text analyzer.</p>
+<div class="cards"><div class="card stat"><div class="stathead">Total analyses</div><div class="big">{{total}}</div></div>{% for name,count in counts.items() %}<div class="card stat"><div class="stathead">{{name}}</div><div class="big {{name|lower}}">{{count}}</div></div>{% endfor %}</div>
+<div class="grid2"><div class="card"><div class="cardtitle">Sentiment distribution</div><div id="pie" class="chart"></div></div><div class="card"><div class="cardtitle">Sentiment counts</div><div id="bar" class="chart"></div></div></div>
+<script>let labels={{labels|tojson}},values={{values|tojson}};Plotly.newPlot('pie',[{labels,values,type:'pie',hole:.55,marker:{colors:['#34d399','#fbbf24','#fb7185']}}],{paper_bgcolor:'rgba(0,0,0,0)',font:{color:'#cbd5e1'}},{responsive:true});Plotly.newPlot('bar',[{x:labels,y:values,type:'bar',marker:{color:['#34d399','#fbbf24','#fb7185']}}],{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#cbd5e1'}},{responsive:true});</script>
+{% endblock %}

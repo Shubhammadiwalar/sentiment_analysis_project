@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+
+<p class="eyebrow">SAVED RECORDS</p>
+
+<h1>Analysis History</h1>
+<p class="muted">Your recent text analysis records.</p>
+
+<div class="row actions">
+    <a class="button secondary" href="/download-history">Download CSV ↓</a>
+
+    <form method="post" action="/clear-history"
+          onsubmit="return confirm('Clear all history?')">
+        <button class="button danger" type="submit">Clear history</button>
+    </form>
+</div>
+
+<div class="card tablewrap">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Analyzed Text</th>
+                <th>Sentiment</th>
+                <th>Confidence</th>
+                <th>Date & Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for r in history %}
+            <tr>
+
+                <td class="history-text">
+                    {{ r[1] }}
+                </td>
+
+                <td>
+                    <span class="pill {{ r[2]|lower|replace(' ', '-') }}">
+                        {{ r[2] }}
+                    </span>
+                </td>
+
+                <td class="confidence-cell">
+                    {{ '%.1f'|format(r[3]*100) }}%
+                </td>
+
+                <td class="time-cell">
+                    {{ r[4] }}
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if not history %}
+        <div class="empty-history">
+            <p>📭</p>
+            <h3>History is empty</h3>
+            <p class="muted">Your analyzed texts will appear here.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

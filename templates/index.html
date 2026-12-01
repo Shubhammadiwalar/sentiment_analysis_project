@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="hero"><div><p class="eyebrow">OVERVIEW</p><h1>Sentiment Intelligence</h1><p class="muted">Understand opinions and feedback with machine learning.</p></div><a class="button" href="/analyzer">＋ Analyze text</a></div>
+<div class="cards">
+<div class="card stat"><div class="stathead">Total analyzed <span>↗</span></div><div class="big">{{total}}</div><div class="muted">Saved analysis records</div></div>
+<div class="card stat"><div class="stathead">Positive <span class="green">●</span></div><div class="big green">{{counts.get('Positive',0)}}</div><div class="muted">Positive predictions</div></div>
+<div class="card stat"><div class="stathead">Neutral <span class="yellow">●</span></div><div class="big yellow">{{counts.get('Neutral',0)}}</div><div class="muted">Neutral predictions</div></div>
+<div class="card stat"><div class="stathead">Negative <span class="red">●</span></div><div class="big red">{{counts.get('Negative',0)}}</div><div class="muted">Negative predictions</div></div>
+</div>
+<div class="grid2">
+<div class="card"><div class="cardtitle">Sentiment overview <span class="muted">Saved analyses</span></div><div id="overview" class="chart"></div></div>
+<div class="card"><div class="cardtitle">Quick start</div><div class="quick"><div class="qicon">✦</div><div><b>Analyze a sentence</b><p class="muted">Type feedback and get an instant sentiment prediction.</p><a href="/analyzer">Open analyzer →</a></div></div><div class="quick"><div class="qicon">▤</div><div><b>Analyze a CSV dataset</b><p class="muted">Classify an entire file in one go.</p><a href="/dataset">Upload dataset →</a></div></div></div>
+</div>
+<div class="card"><div class="cardtitle">Recent activity</div>{% if recent %}<div class="tablewrap"><table><tr><th>Text</th><th>Sentiment</th><th>Confidence</th><th>Date</th></tr>{% for r in recent %}<tr><td class="truncate">{{r[1]}}</td><td><span class="pill {{r[2]|lower}}">{{r[2]}}</span></td><td>{{'%.1f'|format(r[3]*100)}}%</td><td>{{r[4]}}</td></tr>{% endfor %}</table></div>{% else %}<p class="muted">No analyses yet. Try the Text Analyzer.</p>{% endif %}</div>
+<script>Plotly.newPlot('overview',[{values:[{{counts.get('Positive',0)}},{{counts.get('Neutral',0)}},{{counts.get('Negative',0)}}],labels:['Positive','Neutral','Negative'],type:'pie',hole:.65,marker:{colors:['#34d399','#fbbf24','#fb7185']},textinfo:'label+percent'}],{paper_bgcolor:'rgba(0,0,0,0)',font:{color:'#cbd5e1'},showlegend:false},{responsive:true});</script>
+{% endblock %}

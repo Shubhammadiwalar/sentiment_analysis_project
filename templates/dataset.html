@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<p class="eyebrow">BULK ANALYSIS</p><h1>Dataset Analysis</h1><p class="muted">Upload a CSV file. The first column is used as the text input.</p>
+<div class="card"><form method="post" enctype="multipart/form-data"><label>CSV file</label><input type="file" name="file" accept=".csv" required><p class="muted">Choose a CSV file with review or comment text in the first column.</p><button class="button" type="submit">Analyze CSV</button></form></div>
+{% if results %}
+<div class="cards"><div class="card stat"><div class="stathead">Analyzed rows</div><div class="big">{{results|length}}</div></div>{% for name,count in counts.items() %}<div class="card stat"><div class="stathead">{{name}}</div><div class="big {{name|lower}}">{{count}}</div></div>{% endfor %}</div>
+<div class="card"><div class="cardtitle">Results</div><div class="tablewrap"><table><tr>{% for c in columns %}<th>{{c}}</th>{% endfor %}</tr>{% for row in results %}<tr>{% for c in columns %}<td>{{row[c]}}</td>{% endfor %}</tr>{% endfor %}</table></div><button class="button" onclick="downloadResults()">Download results CSV</button></div>
+<script>const csvData={{download_data|tojson}};function downloadResults(){let b=new Blob([csvData],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sentiment_results.csv';a.click();}</script>
+{% endif %}
+{% endblock %}
